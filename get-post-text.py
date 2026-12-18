@@ -56,8 +56,8 @@ def get_all_categories():
         
         response.raise_for_status()
         
-        # Parse CSV response
-        csv_data = StringIO(response.text)
+        # Parse CSV response (decode with utf-8-sig to strip BOM)
+        csv_data = StringIO(response.content.decode('utf-8-sig'))
         reader = csv.DictReader(csv_data)
         categories = list(reader)
         
@@ -114,8 +114,8 @@ def get_posts_for_category(category_key):
             response = requests.get(url, headers=headers, params=params)
             response.raise_for_status()
             
-            # Parse CSV response
-            csv_data = StringIO(response.text)
+            # Parse CSV response (decode with utf-8-sig to strip BOM)
+            csv_data = StringIO(response.content.decode('utf-8-sig'))
             reader = csv.DictReader(csv_data)
             posts = list(reader)
             
